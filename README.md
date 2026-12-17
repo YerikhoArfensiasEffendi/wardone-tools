@@ -1,47 +1,97 @@
-# WARDONE Gaming Network and System Optimizers
+<p align="center">
+  <img src="./docs/cover.jpg" alt="WARDONE Tools Banner" width="100%" />
+</p>
 
-Koleksi skrip utilitas otomatisasi Windows untuk optimasi latensi jaringan gaming, penstabilan transfer data USB tethering dan WiFi, serta pemasangan otomatis komponen runtime game Microsoft Visual C++.
+<h1 align="center">WARDONE Tools</h1>
 
-Dibuat untuk anggota komunitas WARDONE agar mendapatkan pengalaman bermain game online yang stabil dengan latensi rendah.
+<p align="center">
+  <strong>Low Latency Tuning &amp; System Optimization</strong><br />
+  Koleksi utilitas otomatisasi Windows untuk penyetelan parameter jaringan TCP IP, stabilisasi koneksi WiFi dan USB tethering, serta pemasangan otomatis pustaka runtime resmi Microsoft Visual C++.
+</p>
 
+<p align="center">
+  <a href="#ikhtisar-modul">Ikhtisar Modul</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#alur-kerja-utilitas">Alur Kerja</a>
+  &nbsp;&middot;&nbsp;
+  <a href="#panduan-penggunaan">Panduan Penggunaan</a>
+  &nbsp;&middot;&nbsp;
+  <a href="./LICENSE">Lisensi MIT</a>
+</p>
 
-## Ikhtisar Utilitas
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Windows%2010%20%2F%2011-0A1018?style=flat-square&logo=windows&logoColor=38BDF8" alt="Windows" />
+  <img src="https://img.shields.io/badge/Scripting-Windows%20Batch-112438?style=flat-square&logo=windowsterminal&logoColor=38BDF8" alt="Batch" />
+  <img src="https://img.shields.io/badge/Target-Low%20Latency%20Gaming-0A1018?style=flat-square&logoColor=38BDF8" alt="Low Latency" />
+  <img src="https://img.shields.io/badge/License-MIT-38BDF8?style=flat-square" alt="Lisensi MIT" />
+</p>
 
-Paket utilitas ini terdiri dari tiga modul utama:
+---
 
-* Pengoptimal Jaringan dan USB Tethering (KillerLAN.bat): Mengatur parameter TCP/IP Windows, menonaktifkan pelambatan jaringan multimedia tersembunyi, dan mengoptimalkan ukuran jendela penerima jaringan untuk kestabilan ping.
-* Pengoptimal Koneksi Nirkabel WiFi (wifibooster.bat): Mengurangi fluktuasi roaming nirkabel, memprioritaskan paket data gaming, dan membersihkan cache DNS jaringan lokal.
-* Pemasang Otomatis Pustaka Visual C++ (fixgame.bat): Memeriksa dan memasang paket resmi Microsoft Visual C++ dari versi 2005 hingga versi terbaru untuk mengatasi galat file DLL yang hilang saat menjalankan game.
+## Ikhtisar Modul
 
+**WARDONE Tools** dibuat bagi anggota komunitas WARDONE maupun pengguna PC Windows yang menginginkan stabilitas ping lebih konsisten serta kesiapan lingkungan runtime game tanpa konfigurasi manual yang rumit.
+
+| Berkas Utilitas | Cakupan Optimasi | Manfaat Utama |
+| :--- | :--- | :--- |
+| `KillerLAN.bat` | Penyetelan parameter TCP IP Windows, penonaktifan *network throttling* multimedia, dan optimasi *receive window* | Kestabilan ping lebih baik pada koneksi kabel LAN maupun USB tethering |
+| `wifibooster.bat` | Pengurangan fluktuasi *roaming* adaptor nirkabel, prioritas paket data game, dan pembersihan cache DNS lokal | Mengurangi lonjakan latensi (*spike*) saat bermain melalui jaringan WiFi |
+| `fixgame.bat` | Pemeriksaan dan pemasangan otomatis paket resmi Microsoft Visual C++ Redistributable (2005 hingga terbaru) | Mengatasi galat berkas DLL hilang saat membuka game atau aplikasi |
+
+---
 
 ## Alur Kerja Utilitas
 
 ```mermaid
 flowchart TD
-    UserExec["Pengguna Menjalankan Utilitas"] --> AdminCheck{"Pemeriksaan Hak Akses Administrator"}
-    AdminCheck -->|Belum Ada| ElevatePerms["Meminta Izin Administrator Otomatis"]
-    AdminCheck -->|Sudah Ada| MenuSelection["Menu Pilihan Optimasi"]
-    
-    MenuSelection --> OptNetwork["Penyetelan Konfigurasi TCP IP"]
-    MenuSelection --> OptWifi["Pembersihan Cache dan Penstabilan Sinyal"]
-    MenuSelection --> OptRuntime["Pengunduhan dan Pemasangan Resmi VC Runtime"]
-
-    OptNetwork --> ApplySettings["Penerapan Nilai Registry Windows"]
-    OptWifi --> ApplySettings
-    OptRuntime --> ApplySettings
-
-    ApplySettings --> FinishNotice["Pemberitahuan Sistem Selesai dan Siap Digunakan"]
+    A["Pengguna Menjalankan Skrip"] --> B{"Cek Hak Akses Administrator"}
+    B -->|Belum Ada| C["Elevasi Izin Administrator Otomatis"]
+    B -->|Sudah Ada| D["Menu Pilihan Optimasi"]
+    C --> D
+    D --> E["Penyetelan TCP IP & USB Tethering"]
+    D --> F["Optimasi Sinyal WiFi & Flush DNS"]
+    D --> G["Pemasangan Resmi Visual C++ Runtime"]
+    E --> H["Penerapan Konfigurasi Sistem Windows"]
+    F --> H
+    G --> H
+    H --> I["Selesai & Siap Digunakan"]
 ```
 
+---
+
+## Struktur Direktori
+
+```text
+wardone-tools/
+├── docs/
+│   └── cover.jpg                    # Cover banner repositori
+├── KillerLAN.bat                    # Pengoptimal koneksi LAN & USB tethering
+├── wifibooster.bat                  # Pengoptimal stabilitas jaringan WiFi
+├── fixgame.bat                      # Pemasang otomatis Microsoft Visual C++ Runtime
+├── LICENSE                          # Lisensi MIT
+└── README.md                        # Dokumentasi utilitas
+```
+
+---
 
 ## Panduan Penggunaan
 
-1. Unduh berkas skrip yang dibutuhkan atau gandakan repositori ini ke komputer Windows Anda.
-2. Klik kanan pada skrip pilihan Anda, lalu pilih Run as administrator.
-3. Ikuti menu interaktif yang ditampilkan di layar konsol.
-4. Muat ulang komputer jika diperlukan agar pengaturan jaringan diterapkan sepenuhnya oleh sistem operasi Windows.
+1. Unduh berkas skrip yang dibutuhkan atau kloning repositori ke komputer Windows:
 
+```bash
+git clone https://github.com/YerikhoArfensiasEffendi/wardone-tools.git
+```
 
-## Lisensi
+2. Klik kanan pada skrip pilihan (`KillerLAN.bat`, `wifibooster.bat`, atau `fixgame.bat`), lalu pilih **Run as administrator**.
+3. Ikuti petunjuk menu interaktif yang muncul pada jendela konsol.
+4. Mulai ulang (*restart*) komputer Windows setelah optimasi jaringan selesai agar seluruh perubahan diterapkan secara penuh oleh kernel jaringan.
 
-Dirilis di bawah lisensi terbuka MIT License. Hak cipta oleh Yerikho Arfensias Effendi dan Komunitas WARDONE.
+---
+
+## Pengembang dan Lisensi
+
+Dikembangkan oleh **[Yerikho Arfensias Effendi](https://github.com/YerikhoArfensiasEffendi)** untuk komunitas **WARDONE**.
+
+Proyek ini dirilis di bawah ketentuan **MIT License**. Informasi lengkap tersedia pada berkas [LICENSE](./LICENSE).
+
+Hak cipta &copy; 2026 **Yerikho Arfensias Effendi**.
